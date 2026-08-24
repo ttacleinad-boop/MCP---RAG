@@ -1,0 +1,31 @@
+{
+  "runtime": {
+    "environment": "development",
+    "request_timeout_seconds": 30,
+    "max_context_documents": 5
+  },
+  "session_store": {
+    "adapter": "memory",
+    "production_options": ["redis", "postgres"]
+  },
+  "retrieval": {
+    "ingestion_adapter": "memory_keyword",
+    "retriever_adapter": "memory_keyword",
+    "production_options": ["pgvector", "qdrant"],
+    "chunk_size_words": 160,
+    "chunk_overlap_words": 20
+  },
+  "mcp": {
+    "host_adapter": "in_process",
+    "production_transports": ["stdio", "http_sse"]
+  },
+  "telemetry": {
+    "adapter": "opentelemetry_api",
+    "otlp_endpoint": "SET_AT_INSTALL_TIME"
+  },
+  "gateway": {
+    "authentication_adapter": "SET_AT_INSTALL_TIME",
+    "authorization_adapter": "SET_AT_INSTALL_TIME",
+    "rate_limit_adapter": "SET_AT_INSTALL_TIME"
+  }
+}
